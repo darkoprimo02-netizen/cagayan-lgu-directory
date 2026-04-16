@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGU Best Practices - Cagayan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #059669;
+            --accent: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --galing-pook: #dc2626;
+            --sdg-13: #3f6212;
+            --resiliency: #ea580c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        /* MINIMAL HEADER */
+        header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0.75rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
+        .header-subtitle { font-size: 0.75rem; opacity: 0.8; font-weight: 400; }
+        
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .last-update {
+            font-size: 0.65rem;
+            opacity: 0.7;
+            margin-top: 0.125rem;
+        }
+
+        /* CONTROLS - Compact */
+        .controls {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box { position: relative; flex: 1; min-width: 200px; }
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .search-box input:focus { outline: none; border-color: var(--primary); }
+        .search-box svg {
+            position: absolute;
+            left: 0.625rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            width: 16px;
+            height: 16px;
+        }
+
+        .filter-select {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+            min-width: 140px;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: var(--border);
+            border-radius: 0.5rem;
+            padding: 0.125rem;
+        }
+        .view-btn {
+            padding: 0.375rem 0.75rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .view-btn.active { background: white; color: var(--primary); font-weight: 500; }
+
+        /* MAIN CONTENT */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 2rem;
+        }
+
+        /* GRID VIEW */
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .practice-card {
+            background: var(--card-bg);
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .practice-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            padding: 1rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .lgu-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .practice-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-body {
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-description {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+        .card-meta {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        .badge-awarded { background: #dcfce7; color: #166534; }
+        .badge-finalist { background: #e0e7ff; color: #3730a3; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-galing-pook { background: #fee2e2; color: var(--galing-pook); border: 1px solid #fecaca; }
+        .badge-sdg { background: #ecfccb; color: var(--sdg-13); border: 1px solid #d9f99d; }
+        .badge-resiliency { background: #ffedd5; color: var(--resiliency); border: 1px solid #fed7aa; }
+
+        /* LIST VIEW */
+        .practices-list { display: none; flex-direction: column; gap: 0.75rem; }
+        .list-item {
+            background: var(--card-bg);
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        .list-item:hover { border-color: var(--primary); }
+        .list-lgu {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            min-width: 100px;
+        }
+        .list-content h3 { font-size: 0.9375rem; margin-bottom: 0.125rem; }
+        .list-content p { font-size: 0.8125rem; color: var(--text-light); }
+        .list-badges { display: flex; gap: 0.375rem; flex-wrap: wrap; justify-content: flex-end; }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .modal-overlay.active { display: flex; justify-content: center; align-items: flex-start; }
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin-top: 2rem;
+            animation: slideUp 0.2s ease;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 2rem; height: 2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+        .modal-lgu {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .modal-title { font-size: 1.5rem; font-weight: 700; }
+        .modal-body { padding: 1.5rem; }
+        .detail-section { margin-bottom: 1.5rem; }
+        .detail-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+        .detail-content { color: var(--text); line-height: 1.7; font-size: 0.9375rem; }
+        .detail-content p { margin-bottom: 0.75rem; }
+
+        .awards-list { display: flex; flex-direction: column; gap: 0.5rem; }
+        .award-item {
+            background: #f8fafc;
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            font-size: 0.875rem;
+        }
+        .award-item.galing-pook { border-left-color: var(--galing-pook); background: #fef2f2; }
+        .award-item.sdg { border-left-color: var(--sdg-13); background: #f7fee7; }
+        .award-item.resiliency { border-left-color: var(--resiliency); background: #fff7ed; }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .status-awarded { background: #dcfce7; color: #166534; }
+        .status-finalist { background: #e0e7ff; color: #3730a3; }
+        .status-not-awarded { background: #fee2e2; color: #991b1b; }
+
+        /* LOADING & EMPTY STATES */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            display: none;
+        }
+        .empty-state.active { display: block; }
+        .error-state {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1rem; }
+            .header-subtitle { display: none; }
+            .practices-grid { grid-template-columns: 1fr; }
+            .list-item { grid-template-columns: 1fr; gap: 0.5rem; }
+            .list-badges { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>LGU Best Practices Directory</h1>
+                <div class="header-subtitle">Cagayan Province</div>
+            </div>
+            <div class="live-indicator">
+                <div class="pulse"></div>
+                <div>
+                    <div>Live Updates</div>
+                    <div class="last-update" id="lastUpdate">Connecting...</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search practices...">
+        </div>
+        
+        <select class="filter-select" id="lguFilter">
+            <option value="">All LGUs</option>
+        </select>
+
+        <select class="filter-select" id="statusFilter">
+            <option value="">All Status</option>
+            <option value="awarded">Awarded</option>
+            <option value="finalist">Finalist</option>
+            <option value="pending">Not Awarded</option>
+        </select>
+
+        <div class="view-toggle">
+            <button class="view-btn active" onclick="switchView('grid')" id="gridBtn">Grid</button>
+            <button class="view-btn" onclick="switchView('list')" id="listBtn">List</button>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <div id="loadingState" class="loading">Loading data from Google Sheets...</div>
+        <div id="errorState" class="error-state" style="display: none;"></div>
+        <div class="practices-grid" id="practicesGrid" style="display: none;"></div>
+        <div class="practices-list" id="practicesList"></div>
+        <div class="empty-state" id="emptyState">
+            <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-bottom: 1rem; color: var(--text-light);">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 style="font-size: 1rem; margin-bottom: 0.25rem;">No practices found</h3>
+            <p style="font-size: 0.875rem; color: var(--text-light);">Try adjusting your search</p>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <div class="modal-lgu" id="modalLgu"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div id="modalStatus"></div>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURATION - Replace with your Google Apps Script Web App URL
+        const API_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+        
+        let practices = [];
+        let filteredPractices = [];
+        let currentView = 'grid';
+        let refreshInterval;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            setupEventListeners();
+            // Auto-refresh every 30 seconds
+            refreshInterval = setInterval(loadData, 30000);
+        });
+
+        async function loadData() {
+            try {
+                showLoading();
+                
+                // Add cache-buster to prevent caching
+                const response = await fetch(`${API_URL}?t=${Date.now()}`);
+                if (!response.ok) throw new Error('Failed to fetch data');
+                
+                const data = await response.json();
+                
+                if (data.error) throw new Error(data.error);
+                
+                practices = data.practices || [];
+                
+                // Update last update time
+                const updateTime = new Date(data.lastUpdated || Date.now());
+                document.getElementById('lastUpdate').textContent = 
+                    `Updated: ${updateTime.toLocaleTimeString()}`;
+                
+                // Populate LGU filter
+                populateLGUs();
+                
+                // Render
+                filterAndRender();
+                hideLoading();
+                hideError();
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError('Failed to load data. Retrying in 30 seconds...');
+                hideLoading();
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('practicesGrid').style.display = 'none';
+            document.getElementById('practicesList').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingState').style.display = 'none';
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorState');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('errorState').style.display = 'none';
+        }
+
+        function populateLGUs() {
+            const lgus = [...new Set(practices.map(p => p.lgu))].sort();
+            const select = document.getElementById('lguFilter');
+            // Keep first option, remove others
+            while (select.options.length > 1) select.remove(1);
+            
+            lgus.forEach(lgu => {
+                const option = document.createElement('option');
+                option.value = lgu;
+                option.textContent = lgu;
+                select.appendChild(option);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterAndRender);
+            document.getElementById('lguFilter').addEventListener('change', filterAndRender);
+            document.getElementById('statusFilter').addEventListener('change', filterAndRender);
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.getElementById('gridBtn').classList.toggle('active', view === 'grid');
+            document.getElementById('listBtn').classList.toggle('active', view === 'list');
+            filterAndRender();
+        }
+
+        function filterAndRender() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const lgu = document.getElementById('lguFilter').value;
+            const status = document.getElementById('statusFilter').value;
+
+            filteredPractices = practices.filter(p => {
+                const matchesQuery = !query || 
+                    p.title?.toLowerCase().includes(query) || 
+                    p.lgu?.toLowerCase().includes(query) ||
+                    p.description?.toLowerCase().includes(query);
+                
+                const matchesLGU = !lgu || p.lgu === lgu;
+                
+                let matchesStatus = true;
+                if (status === 'awarded') matchesStatus = p.awarded === 'Awarded';
+                else if (status === 'finalist') matchesStatus = p.awarded === 'Finalist';
+                else if (status === 'pending') matchesStatus = p.awarded === 'Not Awarded';
+                
+                return matchesQuery && matchesLGU && matchesStatus;
+            });
+
+            render();
+        }
+
+        function render() {
+            const grid = document.getElementById('practicesGrid');
+            const list = document.getElementById('practicesList');
+            const empty = document.getElementById('emptyState');
+
+            if (filteredPractices.length === 0) {
+                grid.style.display = 'none';
+                list.style.display = 'none';
+                empty.classList.add('active');
+                return;
+            }
+
+            empty.classList.remove('active');
+
+            if (currentView === 'grid') {
+                grid.innerHTML = filteredPractices.map((p, i) => createGridCard(p, i)).join('');
+                grid.style.display = 'grid';
+                list.style.display = 'none';
+            } else {
+                list.innerHTML = filteredPractices.map((p, i) => createListItem(p, i)).join('');
+                grid.style.display = 'none';
+                list.style.display = 'flex';
+            }
+        }
+
+        function createGridCard(p, index) {
+            const awardedClass = p.awarded === 'Awarded' ? 'badge-awarded' : 
+                                p.awarded === 'Finalist' ? 'badge-finalist' : 'badge-pending';
+            const awardedText = p.awarded === 'Awarded' ? 'Awarded' : 
+                               p.awarded === 'Finalist' ? 'Finalist' : 'Pending';
+            
+            let badges = `<span class="badge ${awardedClass}">${awardedText}</span>`;
+            if (p.isGalingPook) badges += `<span class="badge badge-galing-pook">Galing Pook</span>`;
+            if (p.isSDG) badges += `<span class="badge badge-sdg">SDG 13</span>`;
+            if (p.isResiliencyWinner) badges += `<span class="badge badge-resiliency">Resiliency Winner</span>`;
+            else if (p.isResiliencyFinalist) badges += `<span class="badge badge-resiliency">Resiliency Finalist</span>`;
+
+            return `
+                <div class="practice-card" onclick="openModal(${index})">
+                    <div class="card-header">
+                        <div class="lgu-badge">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            ${p.lgu}
+                        </div>
+                        <h3 class="practice-title">${p.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">${p.description || 'No description available.'}</p>
+                        <div class="card-meta">${badges}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createListItem(p, index) {
+            const awardedClass = p.awarded === 'Awarded' ? 'badge-awarded' : 
+                                p.awarded === 'Finalist' ? 'badge-finalist' : 'badge-pending';
+            const awardedText = p.awarded === 'Awarded' ? 'Awarded' : 
+                               p.awarded === 'Finalist' ? 'Finalist' : 'Pending';
+            
+            let badges = `<span class="badge ${awardedClass}">${awardedText}</span>`;
+            if (p.isGalingPook) badges += `<span class="badge badge-galing-pook">Galing Pook</span>`;
+            if (p.isResiliencyFinalist || p.isResiliencyWinner) badges += `<span class="badge badge-resiliency">Resiliency</span>`;
+
+            return `
+                <div class="list-item" onclick="openModal(${index})">
+                    <div class="list-lgu">${p.lgu}</div>
+                    <div class="list-content">
+                        <h3>${p.title}</h3>
+                        <p>${p.description?.substring(0, 80) || ''}...</p>
+                    </div>
+                    <div class="list-badges">${badges}</div>
+                </div>
+            `;
+        }
+
+        function openModal(index) {
+            const p = filteredPractices[index];
+            const modal = document.getElementById('modal');
+            
+            document.getElementById('modalLgu').innerHTML = `
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+                ${p.lgu}
+            `;
+            document.getElementById('modalTitle').textContent = p.title;
+            
+            let statusClass, statusText, statusIcon;
+            if (p.awarded === 'Awarded') {
+                statusClass = 'status-awarded'; statusText = 'Awarded'; statusIcon = '✓';
+            } else if (p.awarded === 'Finalist') {
+                statusClass = 'status-finalist'; statusText = 'Finalist'; statusIcon = '★';
+            } else {
+                statusClass = 'status-not-awarded'; statusText = 'Not Awarded'; statusIcon = '○';
+            }
+            document.getElementById('modalStatus').innerHTML = `
+                <span class="status-indicator ${statusClass}">${statusIcon} ${statusText}</span>
+            `;
+
+            let bodyHTML = `
+                <div class="detail-section">
+                    <div class="detail-label">Description</div>
+                    <div class="detail-content">${p.description || 'No description available.'}</div>
+                </div>
+            `;
+
+            if (p.impact) {
+                bodyHTML += `
+                    <div class="detail-section">
+                        <div class="detail-label">Impact & Results</div>
+                        <div class="detail-content">${p.impact}</div>
+                    </div>
+                `;
+            }
+
+            if (p.awardDetails || p.isGalingPook || p.isSDG || p.isResiliencyFinalist || p.isResiliencyWinner) {
+                bodyHTML += `<div class="detail-section"><div class="detail-label">Awards & Recognition</div><div class="awards-list">`;
+                
+                if (p.isGalingPook) {
+                    bodyHTML += `
+                        <div class="award-item galing-pook">
+                            <strong>Galing Pook Award 2022</strong><br>
+                            <span style="font-size: 0.8125rem; opacity: 0.9;">One of ten outstanding local governance programs recognized at Malacañang Palace.</span>
+                        </div>`;
+                }
+                if (p.isSDG) {
+                    bodyHTML += `
+                        <div class="award-item sdg">
+                            <strong>SDG Achievement Champions and Exemplars (ACEs)</strong><br>
+                            <span style="font-size: 0.8125rem; opacity: 0.9;">Recognized for best practice in achieving SDG 13: Climate Action.</span>
+                        </div>`;
+                }
+                if (p.isResiliencyWinner) {
+                    bodyHTML += `
+                        <div class="award-item resiliency">
+                            <strong>🏆 Cagayan Resiliency Award 2024 - Winner</strong><br>
+                            <span style="font-size: 0.8125rem; opacity: 0.9;">Best Practice winner for outstanding disaster preparedness and climate resilience.</span>
+                        </div>`;
+                } else if (p.isResiliencyFinalist) {
+                    bodyHTML += `
+                        <div class="award-item resiliency">
+                            <strong>⭐ Cagayan Resiliency Award 2024 - Finalist</strong><br>
+                            <span style="font-size: 0.8125rem; opacity: 0.9;">Recognized as a finalist for excellence in disaster risk reduction.</span>
+                        </div>`;
+                }
+                if (p.awardDetails && !p.isGalingPook && !p.isSDG && !p.isResiliencyFinalist && !p.isResiliencyWinner) {
+                    bodyHTML += `<div class="award-item">${p.awardDetails}</div>`;
+                }
+                bodyHTML += `</div></div>`;
+            }
+
+            document.getElementById('modalBody').innerHTML = bodyHTML;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('modal')) return;
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) clearInterval(refreshInterval);
+        });
+    </script>
+</body>
+</html>
